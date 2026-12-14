@@ -6,7 +6,7 @@
 ###### And some comments and code too
 
 A Fabric **client** library that renders skeletal, animated meshes on players as cosmetics
-— tails, ears, wings, and the like. Kotlin, Minecraft 26.2 and 26.3.
+— tails, ears, wings, and the like. Kotlin, Minecraft 26.2, 26.3 and 26.4.
 
 Vanilla entity rendering only speaks cuboids. BlackVertex renders arbitrary triangle meshes
 with bone skinning and keyframe animation, and skins them **on the GPU** — static vertex
@@ -20,14 +20,15 @@ it a model, a texture and an attachment point, and it draws.
 ## Supported versions
 
 Each Minecraft version is a separate, self-contained artifact — the version-neutral core
-(parsers, skinning math, animation) is compiled into both:
+(parsers, skinning math, animation) is compiled into each:
 
 | Minecraft | Artifact             |
 |-----------|----------------------|
+| 26.4      | `blackvertex-26.4`   |
 | 26.3      | `blackvertex-26.3`   |
 | 26.2      | `blackvertex-26.2`   |
 
-Both ship the GPU skinning path and inject the draw through Fabric's feature-renderer system.
+All ship the GPU skinning path and inject the draw through Fabric's feature-renderer system.
 
 ## Installation
 
@@ -41,8 +42,8 @@ repositories {
 
 dependencies {
     // Pick the artifact matching your Minecraft version; <tag> is a release tag or commit hash.
-    implementation("com.github.DreamcastERA1.BlackVertex:blackvertex-26.3:<tag>")
-    include("com.github.DreamcastERA1.BlackVertex:blackvertex-26.3:<tag>")
+    implementation("com.github.DreamcastERA1.BlackVertex:blackvertex-26.4:<tag>")
+    include("com.github.DreamcastERA1.BlackVertex:blackvertex-26.4:<tag>")
 }
 ```
 
