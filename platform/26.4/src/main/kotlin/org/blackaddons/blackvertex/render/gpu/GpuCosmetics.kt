@@ -44,7 +44,6 @@ internal object GpuCosmetics : SkinnedGpuBackend<Tex>() {
         BindGroupLayout.builder().withUniform("BonePalette", UniformType.UNIFORM_BUFFER).build()
 
     private fun skinnedPipelineBuilder(name: String): RenderPipeline.Builder =
-        // 26.3's MATRICES_FOG_LIGHT_DIR_SNIPPET, which 26.4 no longer exposes.
         RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
             .withBindGroupLayout(BindGroupLayouts.PROJECTION)
             .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
