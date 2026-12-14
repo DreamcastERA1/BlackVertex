@@ -16,6 +16,7 @@ import org.blackaddons.blackvertex.compat.GpuBuffer
 import org.blackaddons.blackvertex.compat.GpuBufferSlice
 import org.blackaddons.blackvertex.compat.RenderPass
 import org.blackaddons.blackvertex.compat.RenderPipeline
+import org.blackaddons.blackvertex.compat.renderSetupBuilder
 import org.joml.Matrix4f
 import org.joml.Vector4f
 import org.slf4j.LoggerFactory
@@ -121,7 +122,7 @@ internal abstract class SkinnedGpuBackend<T> : GpuBackend {
 
     private fun setupFor(texture: Identifier, mode: DrawMode): RenderSetup =
         setups.computeIfAbsent(texture to mode) { (tex, m) ->
-            val builder = RenderSetup.builder(pipelineFor(m)).withTexture("Sampler0", tex).useOverlay()
+            val builder = renderSetupBuilder(pipelineFor(m)).withTexture("Sampler0", tex).useOverlay()
             if (m != DrawMode.EMISSIVE) builder.useLightmap() // emissive is fullbright
             builder.createRenderSetup()
         }
